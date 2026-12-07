@@ -27,6 +27,19 @@ const Login = () => {
             else {
                 alert(response.data.msg);
             }
+
+            // JWT
+            // -----
+            // if (response.data.access) {
+            //     sessionStorage.setItem('access', response.data.access);
+            //     alert(response.data.msg);
+            //     navigate('/user');
+            // }
+            // else {
+            //     alert(response.data.msg);
+            // }
+
+            
         } catch (error) {
             console.log(error);
         }

@@ -307,3 +307,98 @@ def change_password(request, uid):
         userData.user_password = new_password
         userData.save()
         return JsonResponse({"msg": "Password changed successfully"})
+
+
+
+
+
+
+
+# JWT Authentication in Login
+# -------------------------------------
+# @csrf_exempt
+# def login(request):
+#     if request.method == "POST":
+#         email = request.POST.get('email')
+#         password = request.POST.get('password')
+#         user = tbl_user.objects.filter( user_email=email, user_password=password).first()
+
+#         if not user:
+#             return JsonResponse({"msg": "Invalid email or password"})
+
+#         if user.user_status == 0:
+#             return JsonResponse({"msg": "Your request is pending approval"})
+
+#         if user.user_status == 2:
+#             return JsonResponse({"msg": "Your request has been rejected"})
+
+#         if user.user_status == 1:
+
+#             # Generate only an access token
+#             access = AccessToken()
+#             access['user_id'] = user.id
+
+#             return JsonResponse({"msg": "Login Successful","user_id": user.id,"access": str(access)})
+
+#         return JsonResponse({"msg": "Invalid user status"})
+
+
+
+
+
+
+
+
+
+
+
+# JWT Auth in MyProfile
+# ---------------------------
+# @csrf_exempt
+# def user_single(request):
+
+#     if request.method == 'GET':
+
+#         auth_header = request.headers.get('Authorization')
+
+#         if not auth_header:
+#             return JsonResponse({"msg": "Access token is missing"}, status=401)
+
+#         try:
+#             token = auth_header.split(' ')[1]
+
+#             # Verify access token
+#             access_token = AccessToken(token)
+
+#             # Get logged-in user ID from token
+#             user_id = access_token['user_id']
+
+#             user = tbl_user.objects.get(id=user_id,user_status=1)
+
+#             userData = list(
+#                 tbl_user.objects.filter(id=user.id).values(
+#                     'id',
+#                     'user_name',
+#                     'user_email',
+#                     'user_address',
+#                     'user_photo',
+#                     'place',
+#                     'place__place_name',
+#                     'place__district__district_name'
+#                 )
+#             )
+
+#             return JsonResponse({"userData": userData})
+
+#         except (TokenError, IndexError, KeyError):
+#             return JsonResponse({"msg": "Invalid or expired access token"})
+
+#         except tbl_user.DoesNotExist:
+#             return JsonResponse({"msg": "User not found"})
+
+#     return JsonResponse({"msg": "Invalid request method"})
+
+
+
+# IndexError – if the authorization header doesn't contain the expected token.
+# KeyError – if the token doesn't contain the user_id field.

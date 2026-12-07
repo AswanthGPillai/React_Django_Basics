@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 
 const MyProfile = () => {
   const userId = sessionStorage.getItem('user_id');
+  // const access = sessionStorage.getItem('access');
 
   const navigate = useNavigate()
 
@@ -17,6 +18,13 @@ const MyProfile = () => {
   const fetchUserData = async () => {
     try {
       const response = await axios.get(`http://127.0.0.1:8000/user_single/${userId}/`);
+      // JWT
+      // -----
+      // const response = await axios.get('http://127.0.0.1:8000/user_single/', {
+      //   headers: {
+      //     Authorization: `Bearer ${access}`
+      //   }
+      // });
       setName(response.data.userData[0].user_name);
       setEmail(response.data.userData[0].user_email);
       setAddress(response.data.userData[0].user_address);
@@ -36,7 +44,7 @@ const MyProfile = () => {
     <div>
       <table border={1} align='center' cellPadding={10}>
         <tr>
-          <td colSpan={2} align='center'><img src={`http://127.0.0.1:8000/${photo}`} alt="" width="200" height="200"/></td>
+          <td colSpan={2} align='center'><img src={`http://127.0.0.1:8000/${photo}`} alt="" width="200" height="200" /></td>
         </tr>
         <tr>
           <td width={200}>Name</td>
@@ -60,8 +68,8 @@ const MyProfile = () => {
         </tr>
         <tr>
           <td colSpan={2} align='center'>
-            <button onClick={()=>navigate('/user/editprofile')}>Edit Profile</button>
-            <button onClick={()=>navigate('/user/changepassword')}>Change Password</button>
+            <button onClick={() => navigate('/user/editprofile')}>Edit Profile</button>
+            <button onClick={() => navigate('/user/changepassword')}>Change Password</button>
           </td>
         </tr>
       </table>
